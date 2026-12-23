@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE SHOWROOM — Galeri Hypercar & Supercar Eksklusif</title>
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial Display) & Plus Jakarta Sans (Modern UI) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            studio: '#07080B',
+            surface: '#0E1016',
+            gold: '#D4AF37',
+            'gold-light': '#F3E5AB',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       BASE & LUXURY STUDIO VARIABLES
+       ========================================================= */
+    :root {
+      --bg-studio: #07080B;
+      --gold: #D4AF37;
+      --ambient-color: rgba(212, 175, 55, 0.14);
+      --ambient-accent: #94a3b8;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: var(--bg-studio);
+      color: #F3F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07080B;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(212, 175, 55, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(212, 175, 55, 0.65);
+    }
+
+    /* =========================================================
+       CEILING LED LIGHT STRIPS & STUDIO SWEEP
+       ========================================================= */
+    .ceiling-led-container {
+      perspective: 700px;
+      pointer-events: none;
+    }
+
+    .ceiling-led-strip {
+      height: 2px;
+      background: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.85) 20%, #ffffff 50%, rgba(255, 255, 255, 0.85) 80%, transparent 100%);
+      box-shadow: 0 0 18px 3px rgba(255, 255, 255, 0.35), 0 0 50px 8px rgba(210, 225, 255, 0.14);
+      opacity: 0.85;
+      animation: ledPulse 6s ease-in-out infinite alternate;
+    }
+
+    .ceiling-led-strip.delay-1 {
+      animation-delay: -2s;
+      opacity: 0.55;
+    }
+
+    .ceiling-led-strip.delay-2 {
+      animation-delay: -4s;
+      opacity: 0.35;
+    }
+
+    @keyframes ledPulse {
+      0% { opacity: 0.55; filter: brightness(0.95); }
+      100% { opacity: 0.95; filter: brightness(1.15); }
+    }
+
+    /* Subtle Light Sweep Across Stage */
+    .light-sweep {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        115deg,
+        transparent 25%,
+        rgba(255, 255, 255, 0.03) 45%,
+        rgba(255, 255, 255, 0.06) 50%,
+        rgba(255, 255, 255, 0.03) 55%,
+        transparent 75%
+      );
+      transform: translateX(-100%);
+      animation: sweepAcross 9s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes sweepAcross {
+      0% { transform: translateX(-100%); }
+      50%, 100% { transform: translateX(100%); }
+    }
+
+    /* Studio Ambient Glow Behind Car */
+    .studio-ambient-glow {
+      background: radial-gradient(ellipse 65% 45% at 50% 58%, var(--ambient-color) 0%, rgba(7, 8, 11, 0) 72%);
+      transition: background 0.8s ease;
+    }
+
+    /* Glossy Reflective Showroom Floor */
+    .showroom-floor {
+      background: linear-gradient(180deg, rgba(16, 19, 27, 0.6) 0%, #07080B 45%, #050608 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      box-shadow: inset 0 18px 40px -15px rgba(255, 255, 255, 0.05);
+    }
+
+    /* =========================================================
+       CAR STAGE ANIMATIONS (SLIDE, ENGINE VIBRATION, EXHAUST)
+       ========================================================= */
+    .car-stage-wrapper {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease;
+      will-change: transform, opacity;
+    }
+
+    .car-exit-left {
+      transform: translateX(-90px) scale(0.96);
+      opacity: 0;
+      filter: blur(4px);
+    }
+
+    .car-exit-right {
+      transform: translateX(90px) scale(0.96);
+      opacity: 0;
+      filter: blur(4px);
+    }
+
+    .car-enter-from-right {
+      transform: translateX(90px) scale(0.96);
+      opacity: 0;
+    }
+
+    .car-enter-from-left {
+      transform: translateX(-90px) scale(0.96);
+      opacity: 0;
+    }
+
+    /* Engine Start Vibration */
+    @keyframes engineRev {
+      0%, 100% { transform: translate(0, 0); }
+      10% { transform: translate(-1.5px, -1px); }
+      20% { transform: translate(1.5px, 1px); }
+      30% { transform: translate(-2px, 0.5px); }
+      40% { transform: translate(2px, -1px); }
+      50% { transform: translate(-1.5px, 1px); }
+      60% { transform: translate(1.5px, -0.5px); }
+      70% { transform: translate(-1px, 0.5px); }
+      80% { transform: translate(1px, -0.5px); }
+      90% { transform: translate(-0.5px, 0); }
+    }
+
+    .engine-vibrating {
+      animation: engineRev 0.14s linear 14;
+    }
+
+    /* Mirrored Reflection Below Car */
+    .car-reflection {
+      transform: scaleY(-0.52) translateY(22px);
+      opacity: 0.24;
+      filter: blur(2.5px);
+      mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 78%);
+      -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0) 78%);
+      pointer-events: none;
+    }
+
+    /* Headlight Beam Transition */
+    .headlight-beam {
+      transition: opacity 0.4s ease;
+    }
+
+    .lights-off .headlight-beam {
+      opacity: 0 !important;
+    }
+
+    .lights-off .headlight-core {
+      opacity: 0.15 !important;
+    }
+
+    /* Exhaust Flame Flash */
+    .exhaust-flame {
+      opacity: 0;
+      transform-origin: left center;
+      transition: opacity 0.15s ease;
+    }
+
+    .exhaust-active .exhaust-flame {
+      opacity: 1;
+      animation: flameFlicker 0.12s ease-in-out infinite alternate;
+    }
+
+    @keyframes flameFlicker {
+      0% { transform: scaleX(0.85) scaleY(0.9); opacity: 0.75; }
+      100% { transform: scaleX(1.25) scaleY(1.1); opacity: 1; }
+    }
+
+    /* =========================================================
+       GLASSMORPHISM, SPOTLIGHT CARDS & SCROLL REVEAL
+       ========================================================= */
+    .glass-panel {
+      background: rgba(14, 16, 22, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .spotlight-card {
+      position: relative;
+      background: rgba(14, 16, 22, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s ease;
+    }
+
+    .spotlight-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(
+        420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+        rgba(212, 175, 55, 0.14),
+        transparent 60%
+      );
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+
+    .spotlight-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(212, 175, 55, 0.35);
+    }
+
+    .spotlight-card:hover::before {
+      opacity: 1;
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Page Load Entrance */
+    .hero-fade {
+      animation: heroReveal 1s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(18px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Color Swatch Active Ring */
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px #07080B, 0 0 0 4px #D4AF37;
+      transform: scale(1.12);
+    }
+
+    /* RPM Bar Animation */
+    #rpmFill {
+      transition: width 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+  </style>
+</head>
+<body class="bg-studio text-gray-100 selection:bg-gold/30 selection:text-gold-light">
+
+  <!-- =========================================================
+       1. NAVBAR MINIMALIS (STICKY GLASSMORPHISM)
+       ========================================================= -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 border-b border-white/5 bg-studio/70 backdrop-blur-xl">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#panggung" class="group flex items-center gap-3.5 focus:outline-none">
+        <span class="w-8 h-[1.5px] bg-gold transition-all duration-300 group-hover:w-11"></span>
+        <span class="font-serif text-xl sm:text-2xl tracking-[0.26em] font-semibold text-white">
+          THE SHOWROOM
+        </span>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-xs tracking-[0.18em] uppercase text-gray-300">
+        <a href="#panggung" class="hover:text-gold transition-colors">Panggung</a>
+        <a href="#koleksi" class="hover:text-gold transition-colors">Koleksi</a>
+        <a href="#pengalaman" class="hover:text-gold transition-colors">Pengalaman</a>
+        <a href="#kontak" class="hover:text-gold transition-colors">Kontak</a>
+      </nav>
+
+      <!-- CTA & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <button onclick="openBookingModal()" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-xs tracking-[0.14em] uppercase font-medium border border-gold/50 text-gold-light bg-gold/10 hover:bg-gold hover:text-studio transition-all duration-300">
+          Booking Test Drive
+        </button>
+        <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-full border border-white/10 text-gray-200 hover:border-gold/50 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-studio/95 backdrop-blur-2xl px-6 py-5 space-y-4">
+      <a href="#panggung" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-gray-300 hover:text-gold py-1.5">Panggung</a>
+      <a href="#koleksi" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-gray-300 hover:text-gold py-1.5">Koleksi</a>
+      <a href="#pengalaman" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-gray-300 hover:text-gold py-1.5">Pengalaman</a>
+      <a href="#kontak" onclick="toggleMobileMenu()" class="block text-xs tracking-[0.2em] uppercase text-gray-300 hover:text-gold py-1.5">Kontak</a>
+      <button onclick="toggleMobileMenu(); openBookingModal();" class="w-full mt-2 px-5 py-3 rounded-full text-xs tracking-[0.16em] uppercase font-medium bg-gold text-studio">
+        Booking Test Drive
+      </button>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       2. HERO SECTION — PANGGUNG SHOWROOM INTERAKTIF
+       ========================================================= -->
+  <section id="panggung" class="relative min-h-screen pt-24 pb-12 flex flex-col justify-between overflow-hidden bg-studio">
+    <!-- Particle Dust Canvas -->
+    <canvas id="dustCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0 opacity-60"></canvas>
+
+    <!-- Studio Ambient Glow & Light Sweep -->
+    <div id="studioGlow" class="studio-ambient-glow absolute inset-0 pointer-events-none z-0"></div>
+    <div class="light-sweep z-0"></div>
+
+    <!-- Ceiling LED Light Strips -->
+    <div class="ceiling-led-container absolute top-20 left-0 right-0 flex flex-col items-center gap-4 px-8 z-0">
+      <div class="ceiling-led-strip w-full max-w-4xl"></div>
+      <div class="ceiling-led-strip delay-1 w-4/5 max-w-2xl"></div>
+      <div class="ceiling-led-strip delay-2 w-3/5 max-w-lg"></div>
+    </div>
+
+    <!-- Editorial Header Info -->
+    <div class="relative z-10 max-w-7xl w-full mx-auto px-5 sm:px-8 pt-6 sm:pt-10 flex flex-col md:flex-row md:items-end justify-between gap-4 hero-fade">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-[1px] bg-gold"></span>
+          <span id="carCategory" class="text-[11px] sm:text-xs tracking-[0.28em] uppercase text-gold font-medium">
+            Hypercar Swedia
+          </span>
+        </div>
+        <h1 id="carTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-medium tracking-wide text-white leading-tight">
+          Koenigsegg Jesko Absolut
+        </h1>
+        <p id="carTagline" class="text-xs sm:text-sm text-gray-400 mt-1.5 max-w-xl font-light">
+          Puncak rekayasa aerodinamika berhambatan minimal — dirancang untuk melampaui batas kecepatan di darat.
+        </p>
+      </div>
+
+      <!-- Quick Spec Button -->
+      <div class="flex items-center gap-3 self-start md:self-end">
+        <button onclick="openSpecModal()" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full text-xs tracking-[0.14em] uppercase border border-white/15 bg-white/5 hover:border-gold/60 hover:text-gold-light transition-all">
+          <span>Detail Spesifikasi</span>
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- =========================================================
+         CAR STAGE AREA (SVG HYPER-DETAIL + REFLECTION)
+         ========================================================= -->
+    <div id="stageTouchArea" class="relative z-10 w-full max-w-6xl mx-auto px-3 sm:px-8 my-4 sm:my-6 flex flex-col items-center justify-center select-none">
+      <!-- RPM Indicator Bar (Visible briefly when engine starts) -->
+      <div id="rpmHUD" class="opacity-0 pointer-events-none transition-opacity duration-300 mb-2 flex items-center gap-3 px-4 py-1.5 rounded-full glass-panel">
+        <span class="text-[10px] tracking-[0.2em] uppercase text-gold font-semibold">RPM</span>
+        <div class="w-32 sm:w-44 h-1.5 bg-white/10 rounded-full overflow-hidden">
+          <div id="rpmFill" class="h-full w-0 bg-gradient-to-r from-gold via-amber-400 to-red-500 rounded-full"></div>
+        </div>
+        <span id="rpmText" class="text-[11px] font-mono text-gray-200 w-12 text-right">0</span>
+      </div>
+
+      <!-- Main Car Container -->
+      <div id="carStageWrapper" class="car-stage-wrapper relative w-full max-w-[860px] flex flex-col items-center">
+        <!-- Primary Car SVG -->
+        <div id="carSvgContainer" class="w-full relative z-20">
+          <!-- Injected dynamically via JS -->
+        </div>
+
+        <!-- Floor Contact Shadow -->
+        <div class="w-[78%] h-7 -mt-5 rounded-[100%] bg-black/95 blur-xl relative z-10"></div>
+
+        <!-- Mirrored Glossy Floor Reflection -->
+        <div id="carReflectionContainer" class="car-reflection w-full -mt-4 relative z-0 hidden sm:block">
+          <!-- Cloned SVG reflection injected via JS -->
+        </div>
+      </div>
+    </div>
+
+    <!-- Reflective Floor Plane Backdrop -->
+    <div class="showroom-floor absolute bottom-0 left-0 right-0 h-[34%] pointer-events-none z-0"></div>
+
+    <!-- =========================================================
+         CONTROL DOCK & ANIMATED STATS BAR
+         ========================================================= -->
+    <div class="relative z-20 max-w-7xl w-full mx-auto px-5 sm:px-8 space-y-5">
+      <!-- Interactive Glassmorphism Control Dock -->
+      <div class="glass-panel rounded-2xl p-3.5 sm:p-4 flex flex-col lg:flex-row items-center justify-between gap-4 shadow-2xl">
+        <!-- Prev / Next & Model Counter -->
+        <div class="flex items-center gap-3 w-full lg:w-auto justify-between lg:justify-start">
+          <button onclick="prevCar()" aria-label="Mobil Sebelumnya" class="p-2.5 rounded-xl border border-white/10 hover:border-gold/50 hover:bg-white/5 text-gray-200 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+
+          <div class="flex items-center gap-2 px-3">
+            <span id="carIndexCurrent" class="font-serif text-xl text-gold font-semibold">01</span>
+            <span class="text-xs text-gray-500">/</span>
+            <span class="text-xs text-gray-400 tracking-widest">04</span>
+          </div>
+
+          <button onclick="nextCar()" aria-label="Mobil Berikutnya" class="p-2.5 rounded-xl border border-white/10 hover:border-gold/50 hover:bg-white/5 text-gray-200 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Real-time Paint Color Selector -->
+        <div class="flex flex-wrap items-center justify-center gap-3 border-y lg:border-y-0 lg:border-x border-white/10 py-3 lg:py-0 lg:px-6 w-full lg:w-auto">
+          <span class="text-[11px] tracking-[0.18em] uppercase text-gray-400 mr-1">Cat Bodi</span>
+          <div id="colorSwatches" class="flex items-center gap-2.5">
+            <!-- Swatches rendered by JS -->
+          </div>
+          <span id="activeColorName" class="text-xs text-gray-300 min-w-[115px] text-center lg:text-left font-medium">
+            Silver Titanium
+          </span>
+        </div>
+
+        <!-- Action Toggles: LED Lights & Start Engine -->
+        <div class="flex items-center gap-2.5 w-full lg:w-auto justify-center lg:justify-end">
+          <button id="ledToggleBtn" onclick="toggleLights()" class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs tracking-[0.12em] uppercase border border-gold/50 bg-gold/15 text-gold-light hover:bg-gold/25 transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+            </svg>
+            <span id="ledBtnText">Lampu LED: ON</span>
+          </button>
+
+          <button id="engineBtn" onclick="startEngine()" class="flex-1 lg:flex-none inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs tracking-[0.12em] uppercase font-semibold bg-gradient-to-r from-gold to-amber-500 text-studio hover:brightness-110 active:scale-95 transition-all shadow-lg shadow-gold/15">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5.636 5.636a9 9 0 1012.728 0M12 3v9" />
+            </svg>
+            <span>Nyalakan Mesin</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Animated Stats Bar (Count-Up Numbers) -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <span class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-gray-400">Kecepatan Maksimal</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="statSpeed" class="font-serif text-3xl sm:text-4xl text-white font-semibold">531</span>
+            <span class="text-xs text-gold uppercase tracking-wider">km/h</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <span class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-gray-400">Tenaga Mesin</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="statPower" class="font-serif text-3xl sm:text-4xl text-white font-semibold">1.600</span>
+            <span class="text-xs text-gold uppercase tracking-wider">HP</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <span class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-gray-400">Akselerasi 0–100 km/h</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span id="statAccel" class="font-serif text-3xl sm:text-4xl text-white font-semibold">2.5</span>
+            <span class="text-xs text-gold uppercase tracking-wider">detik</span>
+          </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl p-4 sm:p-5 flex flex-col justify-between">
+          <span class="text-[10px] sm:text-[11px] tracking-[0.2em] uppercase text-gray-400">Estimasi Harga</span>
+          <div class="mt-2 flex items-baseline gap-1.5">
+            <span class="text-xs text-gold uppercase tracking-wider">Rp</span>
+            <span id="statPrice" class="font-serif text-3xl sm:text-4xl text-white font-semibold">54</span>
+            <span class="text-xs text-gray-400 uppercase tracking-wider">Miliar</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. SECTION KOLEKSI EKSKLUSIF (SPOTLIGHT CARDS)
+       ========================================================= -->
+  <section id="koleksi" class="relative py-24 sm:py-28 px-5 sm:px-8 border-t border-white/5 bg-[#08090D]">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+        <div>
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-8 h-[1px] bg-gold"></span>
+            <span class="text-xs tracking-[0.26em] uppercase text-gold">Koleksi Eksklusif</span>
+          </div>
+          <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium">
+            Empat Mahakarya Otomotif
+          </h2>
+        </div>
+        <p class="text-sm text-gray-400 max-w-md font-light leading-relaxed">
+          Setiap unit dipilih dengan standar kolektor tertinggi. Pilih salah satu model untuk langsung menampilkannya di panggung utama.
+        </p>
+      </div>
+
+      <!-- 4-Car Grid -->
+      <div id="collectionGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       4. SECTION PENGALAMAN SHOWROOM & FILOSOFI
+       ========================================================= -->
+  <section id="pengalaman" class="relative py-24 sm:py-28 px-5 sm:px-8 border-t border-white/5 bg-studio">
+    <div class="max-w-7xl mx-auto">
+      <div class="reveal text-center max-w-2xl mx-auto mb-16">
+        <span class="text-xs tracking-[0.28em] uppercase text-gold">Filosofi Layanan</span>
+        <h2 class="font-serif text-3xl sm:text-5xl text-white font-medium mt-3">
+          Pengalaman Showroom Privat
+        </h2>
+        <div class="w-16 h-[1px] bg-gold/60 mx-auto mt-5"></div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="reveal spotlight-card rounded-2xl p-8">
+          <div class="w-12 h-12 rounded-xl border border-gold/30 bg-gold/5 flex items-center justify-center text-gold mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl text-white mb-3">Kurasi Eksklusif</h3>
+          <p class="text-sm text-gray-400 font-light leading-relaxed">
+            Hanya menghadirkan hypercar dan supercar edisi terbatas dengan riwayat pabrikan terverifikasi dan sertifikasi keaslian penuh.
+          </p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="reveal spotlight-card rounded-2xl p-8" style="transition-delay: 120ms;">
+          <div class="w-12 h-12 rounded-xl border border-gold/30 bg-gold/5 flex items-center justify-center text-gold mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9.53 16.122a3 3 0 00-5.78 1.128 2.25 2.25 0 01-2.4 2.245 4.5 4.5 0 008.4-2.245c0-.399-.078-.78-.22-1.128zm0 0a15.998 15.998 0 003.388-1.62m-5.043-.025a15.994 15.994 0 011.622-3.395m3.42 3.42a15.995 15.995 0 004.764-4.648l3.876-5.814a1.151 1.151 0 00-1.597-1.597L14.146 6.32a15.996 15.996 0 00-4.649 4.763m3.42 3.42a6.776 6.776 0 00-3.42-3.42" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl text-white mb-3">Kustomisasi Personal</h3>
+          <p class="text-sm text-gray-400 font-light leading-relaxed">
+            Konsultasi langsung dengan spesialis atelier kami untuk menentukan warna cat metalik, serat karbon ekspos, hingga jahitan kabin.
+          </p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="reveal spotlight-card rounded-2xl p-8" style="transition-delay: 240ms;">
+          <div class="w-12 h-12 rounded-xl border border-gold/30 bg-gold/5 flex items-center justify-center text-gold mb-6">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z" />
+            </svg>
+          </div>
+          <h3 class="font-serif text-2xl text-white mb-3">Pengiriman Privat</h3>
+          <p class="text-sm text-gray-400 font-light leading-relaxed">
+            Armada pengangkut tertutup bersuhu terkendali dengan pengawalan penuh dan asuransi menyeluruh langsung ke garasi pribadi Anda.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       6. FOOTER MINIMALIS
+       ========================================================= -->
+  <footer id="kontak" class="border-t border-white/10 bg-[#050608] py-16 px-5 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+      <div>
+        <div class="flex items-center justify-center md:justify-start gap-3 mb-3">
+          <span class="w-7 h-[1.5px] bg-gold"></span>
+          <span class="font-serif text-2xl tracking-[0.26em] font-semibold text-white">THE SHOWROOM</span>
+        </div>
+        <p class="text-xs text-gray-400 tracking-wide">
+          SCBD Sudirman, Jakarta Selatan &bull; Senin – Minggu, 10:00 – 20:00 WIB (Dengan Janji Temu)
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 sm:gap-8 text-xs text-gray-400">
+        <span>concierge@theshowroom.id</span>
+        <span>+62 21 5080 9900</span>
+        <button onclick="openBookingModal()" class="text-gold hover:text-gold-light uppercase tracking-[0.16em] transition-colors">
+          Jadwalkan Kunjungan &rarr;
+        </button>
+      </div>
+    </div>
+
+    <div class="max-w-7xl mx-auto mt-10 pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-gray-500">
+      <p>&copy; 2026 THE SHOWROOM Indonesia. Seluruh hak cipta dilindungi.</p>
+      <p class="tracking-widest uppercase">Dark Luxury Automotive Gallery</p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       5A. MODAL DETAIL SPESIFIKASI
+       ========================================================= -->
+  <div id="specModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-xl w-full p-6 sm:p-8 relative border border-white/15 shadow-2xl transform transition-all">
+      <button onclick="closeSpecModal()" aria-label="Tutup" class="absolute top-5 right-5 p-2 rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-gold/50 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span id="modalSpecCategory" class="text-[11px] tracking-[0.25em] uppercase text-gold">Hypercar</span>
+      <h3 id="modalSpecTitle" class="font-serif text-3xl text-white mt-1 mb-6">Koenigsegg Jesko Absolut</h3>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">Konfigurasi Mesin</span>
+          <span id="modalSpecEngine" class="text-gray-100 font-medium">-</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">Transmisi</span>
+          <span id="modalSpecTrans" class="text-gray-100 font-medium">-</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">Bobot Kering</span>
+          <span id="modalSpecWeight" class="text-gray-100 font-medium">-</span>
+        </div>
+        <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/5">
+          <span class="text-[10px] tracking-[0.2em] uppercase text-gray-400 block mb-1">Aerodinamika</span>
+          <span id="modalSpecAero" class="text-gray-100 font-medium">-</span>
+        </div>
+      </div>
+
+      <div class="mt-7 flex items-center justify-end gap-3">
+        <button onclick="closeSpecModal()" class="px-5 py-2.5 rounded-full text-xs tracking-[0.14em] uppercase text-gray-300 hover:text-white transition-colors">
+          Tutup
+        </button>
+        <button onclick="closeSpecModal(); openBookingModal();" class="px-6 py-2.5 rounded-full text-xs tracking-[0.14em] uppercase font-semibold bg-gold text-studio hover:brightness-110 transition-all">
+          Booking Test Drive
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       5B. MODAL BOOKING TEST DRIVE
+       ========================================================= -->
+  <div id="bookingModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-panel rounded-3xl max-w-lg w-full p-6 sm:p-8 relative border border-white/15 shadow-2xl">
+      <button onclick="closeBookingModal()" aria-label="Tutup" class="absolute top-5 right-5 p-2 rounded-full border border-white/10 text-gray-400 hover:text-white hover:border-gold/50 transition-colors">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <!-- Booking Form -->
+      <div id="bookingFormWrapper">
+        <span class="text-[11px] tracking-[0.25em] uppercase text-gold">Reservasi Privat</span>
+        <h3 class="font-serif text-3xl text-white mt-1 mb-6">Booking Test Drive</h3>
+
+        <form id="bookingForm" class="space-y-4">
+          <div>
+            <label class="block text-[11px] tracking-[0.16em] uppercase text-gray-400 mb-1.5">Pilih Model Mobil</label>
+            <select id="bookingCarSelect" required class="w-full px-4 py-3 rounded-xl bg-studio/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-[11px] tracking-[0.16em] uppercase text-gray-400 mb-1.5">Nama Lengkap</label>
+            <input id="bookingName" type="text" required placeholder="Masukkan nama Anda" class="w-full px-4 py-3 rounded-xl bg-studio/90 border border-white/10 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-gold" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-[11px] tracking-[0.16em] uppercase text-gray-400 mb-1.5">Tanggal Kunjungan</label>
+              <input id="bookingDate" type="date" required class="w-full px-4 py-3 rounded-xl bg-studio/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold" />
+            </div>
+            <div>
+              <label class="block text-[11px] tracking-[0.16em] uppercase text-gray-400 mb-1.5">Lokasi Showroom</label>
+              <select id="bookingLocation" required class="w-full px-4 py-3 rounded-xl bg-studio/90 border border-white/10 text-sm text-white focus:outline-none focus:border-gold">
+                <option value="SCBD Jakarta Selatan">SCBD Jakarta Selatan</option>
+                <option value="Pantai Indah Kapuk (PIK 2)">Pantai Indah Kapuk (PIK 2)</option>
+                <option value="Surabaya West Gallery">Surabaya West Gallery</option>
+                <option value="Bali Private Lounge">Bali Private Lounge</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full mt-2 py-3.5 rounded-xl text-xs tracking-[0.18em] uppercase font-semibold bg-gradient-to-r from-gold to-amber-500 text-studio hover:brightness-110 transition-all shadow-lg shadow-gold/15">
+            Konfirmasi Reservasi
+          </button>
+        </form>
+      </div>
+
+      <!-- Success State -->
+      <div id="bookingSuccess" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-full bg-gold/15 border border-gold/50 text-gold mx-auto flex items-center justify-center">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12.75l6 6 9-13.5" />
+          </svg>
+        </div>
+        <h4 class="font-serif text-3xl text-white">Reservasi Diterima</h4>
+        <p id="bookingSuccessMsg" class="text-sm text-gray-300 font-light leading-relaxed max-w-sm mx-auto"></p>
+        <button onclick="closeBookingModal()" class="mt-3 px-7 py-2.5 rounded-full text-xs tracking-[0.16em] uppercase font-semibold bg-gold text-studio">
+          Selesai
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       JAVASCRIPT: DATA, SVG ENGINE, WEB AUDIO, ANIMATIONS
+       ========================================================= -->
+  <script>
+    /* ---------------------------------------------------------
+       1. DATA 4 MOBIL IKONIK & 5 PILIHAN WARNA CAT METALIK
+       --------------------------------------------------------- */
+    const CARS = [
+      {
+        id: 'jesko',
+        name: 'Koenigsegg Jesko Absolut',
+        category: 'Hypercar Swedia',
+        tagline: 'Puncak rekayasa aerodinamika berhambatan minimal — dirancang untuk melampaui batas kecepatan di darat.',
+        speed: 531,
+        power: 1600,
+        accel: 2.5,
+        price: 54,
+        caliper: '#D4AF37',
+        silhouette: 'jesko',
+        specs: {
+          engine: '5.0L Twin-Turbo V8 (E85)',
+          trans: '9-Speed Light Speed Transmission (LST)',
+          weight: '1.320 kg (Monokok Serat Karbon)',
+          aero: 'Cd 0.278 dengan Sirip Belakang Ganda',
+        },
+      },
+      {
+        id: 'utopia',
+        name: 'Pagani Utopia',
+        category: 'Atelier Italia',
+        tagline: 'Perpaduan seni pahat Italia, material Carbo-Titanium, dan kemurnian berkendara analog.',
+        speed: 355,
+        power: 864,
+        accel: 2.8,
+        price: 42,
+        caliper: '#E11D48',
+        silhouette: 'utopia',
+        specs: {
+          engine: '6.0L Twin-Turbo V12 AMG',
+          trans: '7-Speed Xtrac Manual / AMT',
+          weight: '1.280 kg (Carbo-Titanium HP62)',
+          aero: 'Active Flaps Terintegrasi Bodi',
+        },
+      },
+      {
+        id: 'tourbillon',
+        name: 'Bugatti Tourbillon',
+        category: 'Grand Hypercar',
+        tagline: 'Simfoni mesin V16 naturally-aspirated dengan tiga motor listrik dan presisi horologi Swiss.',
+        speed: 445,
+        power: 1800,
+        accel: 2.0,
+        price: 68,
+        caliper: '#38BDF8',
+        silhouette: 'tourbillon',
+        specs: {
+          engine: '8.3L Naturally-Aspirated V16 + Tri-Motor',
+          trans: '8-Speed Dual-Clutch Transaxle',
+          weight: '1.995 kg (Sasis T800 Karbon)',
+          aero: 'Diffuser Aktif & Sayap Belakang Hidrolik',
+        },
+      },
+      {
+        id: 'sf90xx',
+        name: 'Ferrari SF90 XX',
+        category: 'Track Supercar',
+        tagline: 'DNA sirkuit Maranello yang dilegalkan di jalan raya dengan downforce ekstrem dan respons instan.',
+        speed: 320,
+        power: 1030,
+        accel: 2.3,
+        price: 26,
+        caliper: '#FACC15',
+        silhouette: 'sf90xx',
+        specs: {
+          engine: '4.0L Twin-Turbo V8 + 3 Motor Listrik',
+          trans: '8-Speed F1 Dual-Clutch',
+          weight: '1.560 kg (Paket Karbon Ringan)',
+          aero: '530 kg Downforce @ 250 km/h (Fixed Wing)',
+        },
+      },
+    ];
+
+    const PAINTS = [
+      {
+        id: 'silver',
+        name: 'Silver Titanium',
+        swatch: 'linear-gradient(135deg, #F1F5F9, #64748B)',
+        light: '#E2E8F0',
+        mid: '#94A3B8',
+        dark: '#334155',
+        deep: '#0F172A',
+        ambient: 'rgba(148, 163, 184, 0.18)',
+      },
+      {
+        id: 'obsidian',
+        name: 'Obsidian Black',
+        swatch: 'linear-gradient(135deg, #475569, #090A0F)',
+        light: '#4B5563',
+        mid: '#1F2937',
+        dark: '#0B0D13',
+        deep: '#030407',
+        ambient: 'rgba(212, 175, 55, 0.14)',
+      },
+      {
+        id: 'rosso',
+        name: 'Rosso Corsa',
+        swatch: 'linear-gradient(135deg, #EF4444, #7F1D1D)',
+        light: '#F87171',
+        mid: '#DC2626',
+        dark: '#7F1D1D',
+        deep: '#2B0707',
+        ambient: 'rgba(220, 38, 38, 0.22)',
+      },
+      {
+        id: 'sapphire',
+        name: 'Midnight Sapphire',
+        swatch: 'linear-gradient(135deg, #3B82F6, #1E3A8A)',
+        light: '#60A5FA',
+        mid: '#1D4ED8',
+        dark: '#1E3A8A',
+        deep: '#091538',
+        ambient: 'rgba(37, 99, 235, 0.22)',
+      },
+      {
+        id: 'champagne',
+        name: 'Champagne Gold',
+        swatch: 'linear-gradient(135deg, #F3E5AB, #9A7B2C)',
+        light: '#FDE68A',
+        mid: '#D4AF37',
+        dark: '#856414',
+        deep: '#2E2105',
+        ambient: 'rgba(212, 175, 55, 0.24)',
+      },
+    ];
+
+    /* ---------------------------------------------------------
+       2. APPLICATION STATE
+       --------------------------------------------------------- */
+    let currentCarIdx = 0;
+    let currentPaintIdx = 0;
+    let lightsOn = true;
+    let isTransitioning = false;
+    let audioCtx = null;
+
+    /* ---------------------------------------------------------
+       3. HYPER-DETAIL STUDIO CAR SVG GENERATOR
+       --------------------------------------------------------- */
+    function generateCarSVG(car, paint, uid = 'main') {
+      // Unique silhouette details per model (wing / fin / roof scoop)
+      let aeroDetail = '';
+      if (car.silhouette === 'jesko') {
+        // Jesko Absolut twin vertical rear fins
+        aeroDetail = `
+          <path d="M120,165 L145,126 L185,134 L172,162 Z" fill="url(#bodyGrad-${uid})" stroke="rgba(255,255,255,0.22)" stroke-width="1"/>
+          <path d="M132,162 L152,130 L165,133 L154,162 Z" fill="rgba(0,0,0,0.45)"/>
+        `;
+      } else if (car.silhouette === 'utopia') {
+        // Pagani sleek sculpted teardrop tail & central quad exhaust accent
+        aeroDetail = `
+          <path d="M128,166 Q165,148 215,152 L205,168 Z" fill="url(#bodyGrad-${uid})" stroke="rgba(255,255,255,0.2)" stroke-width="1"/>
+          <circle cx="108" cy="196" r="5" fill="#1F2937" stroke="#D4AF37" stroke-width="1.2"/>
+        `;
+      } else if (car.silhouette === 'tourbillon') {
+        // Bugatti signature C-line side intake & active wing
+        aeroDetail = `
+          <path d="M122,158 L178,150 L185,160 L125,168 Z" fill="#111318" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+          <path d="M355,152 C430,152 455,185 450,225 C445,250 405,258 355,258" fill="none" stroke="rgba(255,255,255,0.42)" stroke-width="2.5"/>
+        `;
+      } else {
+        // Ferrari SF90 XX aggressive fixed track wing
+        aeroDetail = `
+          <path d="M102,132 L188,128 L194,138 L108,143 Z" fill="#111318" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+          <path d="M135,140 L144,168 M172,137 L176,165" stroke="#1F2937" stroke-width="4" stroke-linecap="round"/>
+        `;
+      }
+
+      return `
+        <svg viewBox="0 0 920 340" class="w-full h-auto overflow-visible" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <!-- Metallic Body Paint Gradient -->
+            <linearGradient id="bodyGrad-${uid}" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="${paint.light}" />
+              <stop offset="32%" stop-color="${paint.mid}" />
+              <stop offset="72%" stop-color="${paint.dark}" />
+              <stop offset="100%" stop-color="${paint.deep}" />
+            </linearGradient>
+
+            <!-- Studio Top Specular Reflection -->
+            <linearGradient id="specular-${uid}" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0)" />
+              <stop offset="25%" stop-color="rgba(255,255,255,0.55)" />
+              <stop offset="55%" stop-color="rgba(255,255,255,0.18)" />
+              <stop offset="85%" stop-color="rgba(255,255,255,0.45)" />
+              <stop offset="100%" stop-color="rgba(255,255,255,0)" />
+            </linearGradient>
+
+            <!-- Tinted Glass Canopy Gradient -->
+            <linearGradient id="glassGrad-${uid}" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#334155" stop-opacity="0.92" />
+              <stop offset="45%" stop-color="#0F172A" stop-opacity="0.96" />
+              <stop offset="100%" stop-color="#020617" stop-opacity="0.98" />
+            </linearGradient>
+
+            <!-- Headlight Volumetric Beam -->
+            <linearGradient id="beamGrad-${uid}" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.65)" />
+              <stop offset="35%" stop-color="rgba(220,235,255,0.22)" />
+              <stop offset="100%" stop-color="rgba(220,235,255,0)" />
+            </linearGradient>
+
+            <!-- Alloy Rim Gradient -->
+            <radialGradient id="rimGrad-${uid}" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#374151" />
+              <stop offset="60%" stop-color="#111827" />
+              <stop offset="92%" stop-color="#9CA3AF" />
+              <stop offset="100%" stop-color="#4B5563" />
+            </radialGradient>
+
+            <!-- Exhaust Flame Gradient -->
+            <linearGradient id="flameGrad-${uid}" x1="100%" y1="50%" x2="0%" y2="50%">
+              <stop offset="0%" stop-color="#60A5FA" />
+              <stop offset="45%" stop-color="#F59E0B" />
+              <stop offset="100%" stop-color="rgba(239,68,68,0)" />
+            </linearGradient>
+          </defs>
+
+          <!-- Volumetric Headlight Beam (Front Right) -->
+          <polygon class="headlight-beam" points="782,196 920,165 920,285 775,216" fill="url(#beamGrad-${uid})" />
+
+          <!-- Exhaust Flame (Rear Left, active on engine rev) -->
+          <g class="exhaust-flame">
+            <path d="M98,215 L28,207 L54,218 L18,225 L98,226 Z" fill="url(#flameGrad-${uid})" />
+          </g>
+
+          <!-- Underbody Carbon Diffuser & Splitter -->
+          <path d="M98,248 L125,260 L775,260 L822,248 L805,235 L112,235 Z" fill="#0B0D12" />
+          <path d="M110,255 L795,255" stroke="rgba(255,255,255,0.12)" stroke-width="1.5" />
+
+          <!-- Model-Specific Aero Wing / Fin -->
+          ${aeroDetail}
+
+          <!-- Main Sculpted Hypercar Body -->
+          <path d="
+            M105,232
+            L100,192
+            C105,170 135,160 190,156
+            L295,148
+            C345,108 425,94 510,98
+            C575,101 625,132 678,158
+            C735,166 785,178 815,204
+            C826,214 826,232 814,244
+            L758,248
+            C754,198 672,198 668,248
+            L272,248
+            C268,198 186,198 182,248
+            L116,244 Z
+          " fill="url(#bodyGrad-${uid})" stroke="rgba(255,255,255,0.16)" stroke-width="1.2" />
+
+          <!-- Side Aerodynamic Air Intake Vent -->
+          <path d="M350,185 C395,180 458,186 490,208 L465,238 L345,234 C338,215 340,196 350,185 Z" fill="#090B10" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+          <path d="M358,205 L468,212" stroke="rgba(255,255,255,0.14)" stroke-width="1.2" />
+
+          <!-- Sculpted Character Crease & Studio Specular Highlight -->
+          <path d="M155,168 C295,152 465,156 675,172 C730,176 775,186 802,202" fill="none" stroke="url(#specular-${uid})" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M298,148 C355,112 435,100 512,104 C568,107 618,134 662,156" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="1.8" />
+
+          <!-- Glass Cockpit Canopy -->
+          <path d="
+            M312,150
+            C358,114 432,102 505,106
+            C562,109 612,134 648,158
+            L490,162
+            C425,162 360,158 312,150 Z
+          " fill="url(#glassGrad-${uid})" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" />
+          <!-- Glass Pillar & Glint -->
+          <path d="M472,106 L458,160" stroke="#07080B" stroke-width="5" />
+          <path d="M348,134 C405,114 460,112 518,118" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="2" stroke-linecap="round" />
+
+          <!-- Side Mirror -->
+          <path d="M555,148 L576,138 L586,143 L564,154 Z" fill="url(#bodyGrad-${uid})" stroke="rgba(255,255,255,0.25)" stroke-width="0.9" />
+
+          <!-- Glowing LED Headlight -->
+          <path class="headlight-core" d="M750,188 L798,198 L788,208 L742,196 Z" fill="#FFFFFF" />
+          <path class="headlight-beam" d="M745,186 L802,197 L790,210 L738,197 Z" fill="rgba(255,255,255,0.45)" filter="blur(3px)" />
+
+          <!-- LED Tail Light Strip -->
+          <path d="M102,190 L132,193 L128,199 L101,197 Z" fill="#EF4444" />
+          <path d="M100,189 L134,193 L128,201 L100,198 Z" fill="rgba(239,68,68,0.55)" filter="blur(3px)" />
+
+          <!-- REAR WHEEL (Left) -->
+          <g transform="translate(227, 246)">
+            <circle r="48" fill="#090B0E" stroke="#1F2937" stroke-width="2" />
+            <circle r="34" fill="url(#rimGrad-${uid})" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+            <!-- Brake Disc & Colored Caliper -->
+            <circle r="24" fill="none" stroke="rgba(156,163,175,0.35)" stroke-width="5" />
+            <path d="M16,-14 A22,22 0 0,1 22,8 L14,6 A15,15 0 0,0 10,-9 Z" fill="${car.caliper}" />
+            <!-- 5-Twin Spokes -->
+            <g stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+              <line x1="0" y1="-31" x2="0" y2="31" />
+              <line x1="-30" y1="-10" x2="30" y2="10" />
+              <line x1="-19" y1="25" x2="19" y2="-25" />
+              <line x1="-19" y1="-25" x2="19" y2="25" />
+              <line x1="-30" y1="10" x2="30" y2="-10" />
+            </g>
+            <circle r="8" fill="#111827" stroke="#D4AF37" stroke-width="1.5" />
+          </g>
+
+          <!-- FRONT WHEEL (Right) -->
+          <g transform="translate(713, 246)">
+            <circle r="48" fill="#090B0E" stroke="#1F2937" stroke-width="2" />
+            <circle r="34" fill="url(#rimGrad-${uid})" stroke="rgba(255,255,255,0.28)" stroke-width="1.5" />
+            <!-- Brake Disc & Colored Caliper -->
+            <circle r="24" fill="none" stroke="rgba(156,163,175,0.35)" stroke-width="5" />
+            <path d="M-16,-14 A22,22 0 0,0 -22,8 L-14,6 A15,15 0 0,1 -10,-9 Z" fill="${car.caliper}" />
+            <!-- 5-Twin Spokes -->
+            <g stroke="#D1D5DB" stroke-width="2.2" stroke-linecap="round" opacity="0.85">
+              <line x1="0" y1="-31" x2="0" y2="31" />
+              <line x1="-30" y1="-10" x2="30" y2="10" />
+              <line x1="-19" y1="25" x2="19" y2="-25" />
+              <line x1="-19" y1="-25" x2="19" y2="25" />
+              <line x1="-30" y1="10" x2="30" y2="-10" />
+            </g>
+            <circle r="8" fill="#111827" stroke="#D4AF37" stroke-width="1.5" />
+          </g>
+        </svg>
+      `;
+    }
+
+    /* ---------------------------------------------------------
+       4. RENDER STAGE, STATS COUNT-UP & PAINT UPDATES
+       --------------------------------------------------------- */
+    function animateNumber(el, target, isDecimal = false, useDotSeparator = false) {
+      const duration = 650;
+      const startTime = performance.now();
+      const startVal = parseFloat(el.dataset.val || 0);
+
+      function step(now) {
+        const progress = Math.min((now - startTime) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        const current = startVal + (target - startVal) * eased;
+
+        if (isDecimal) {
+          el.textContent = current.toFixed(1);
+        } else if (useDotSeparator) {
+          el.textContent = Math.round(current).toLocaleString('id-ID');
+        } else {
+          el.textContent = Math.round(current);
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(step);
+        } else {
+          el.dataset.val = target;
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function renderCar(direction = 'none') {
+      const car = CARS[currentCarIdx];
+      const paint = PAINTS[currentPaintIdx];
+      const wrapper = document.getElementById('carStageWrapper');
+      const mainContainer = document.getElementById('carSvgContainer');
+      const reflectContainer = document.getElementById('carReflectionContainer');
+
+      const updateDOM = () => {
+        mainContainer.innerHTML = generateCarSVG(car, paint, 'main');
+        reflectContainer.innerHTML = generateCarSVG(car, paint, 'ref');
+        applyLightsState();
+
+        // Update editorial typography & counter
+        document.getElementById('carCategory').textContent = car.category;
+        document.getElementById('carTitle').textContent = car.name;
+        document.getElementById('carTagline').textContent = car.tagline;
+        document.getElementById('carIndexCurrent').textContent = String(currentCarIdx + 1).padStart(2, '0');
+
+        // Animate stats count-up
+        animateNumber(document.getElementById('statSpeed'), car.speed, false, false);
+        animateNumber(document.getElementById('statPower'), car.power, false, true);
+        animateNumber(document.getElementById('statAccel'), car.accel, true, false);
+        animateNumber(document.getElementById('statPrice'), car.price, false, false);
+
+        // Update booking dropdown selection
+        const select = document.getElementById('bookingCarSelect');
+        if (select) select.value = car.name;
+      };
+
+      if (direction === 'none') {
+        updateDOM();
+        return;
+      }
+
+      if (isTransitioning) return;
+      isTransitioning = true;
+
+      const exitClass = direction === 'next' ? 'car-exit-left' : 'car-exit-right';
+      const enterClass = direction === 'next' ? 'car-enter-from-right' : 'car-enter-from-left';
+
+      wrapper.classList.add(exitClass);
+
+      setTimeout(() => {
+        updateDOM();
+        wrapper.style.transition = 'none';
+        wrapper.classList.remove(exitClass);
+        wrapper.classList.add(enterClass);
+
+        // Force reflow
+        void wrapper.offsetWidth;
+
+        wrapper.style.transition = '';
+        wrapper.classList.remove(enterClass);
+
+        setTimeout(() => {
+          isTransitioning = false;
+        }, 550);
+      }, 340);
+    }
+
+    function nextCar() {
+      currentCarIdx = (currentCarIdx + 1) % CARS.length;
+      renderCar('next');
+    }
+
+    function prevCar() {
+      currentCarIdx = (currentCarIdx - 1 + CARS.length) % CARS.length;
+      renderCar('prev');
+    }
+
+    function selectCarFromCollection(index) {
+      if (index !== currentCarIdx) {
+        const dir = index > currentCarIdx ? 'next' : 'prev';
+        currentCarIdx = index;
+        renderCar(dir);
+      }
+      document.getElementById('panggung').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---------------------------------------------------------
+       5. PAINT SELECTOR & LED LIGHTS TOGGLE
+       --------------------------------------------------------- */
+    function renderPaintSwatches() {
+      const container = document.getElementById('colorSwatches');
+      container.innerHTML = PAINTS.map((p, idx) => `
+        <button
+          onclick="selectPaint(${idx})"
+          aria-label="Warna ${p.name}"
+          title="${p.name}"
+          class="swatch-btn w-6 h-6 rounded-full border border-white/25 transition-all duration-300 ${idx === currentPaintIdx ? 'active' : ''}"
+          style="background: ${p.swatch};"
+        ></button>
+      `).join('');
+    }
+
+    function selectPaint(idx) {
+      currentPaintIdx = idx;
+      const paint = PAINTS[idx];
+      document.documentElement.style.setProperty('--ambient-color', paint.ambient);
+      document.getElementById('activeColorName').textContent = paint.name;
+      renderPaintSwatches();
+      renderCar('none');
+    }
+
+    function applyLightsState() {
+      const wrapper = document.getElementById('carStageWrapper');
+      const btn = document.getElementById('ledToggleBtn');
+      const btnText = document.getElementById('ledBtnText');
+
+      if (lightsOn) {
+        wrapper.classList.remove('lights-off');
+        btn.classList.add('border-gold/50', 'bg-gold/15', 'text-gold-light');
+        btn.classList.remove('border-white/15', 'bg-white/5', 'text-gray-400');
+        btnText.textContent = 'Lampu LED: ON';
+      } else {
+        wrapper.classList.add('lights-off');
+        btn.classList.remove('border-gold/50', 'bg-gold/15', 'text-gold-light');
+        btn.classList.add('border-white/15', 'bg-white/5', 'text-gray-400');
+        btnText.textContent = 'Lampu LED: OFF';
+      }
+    }
+
+    function toggleLights() {
+      lightsOn = !lightsOn;
+      applyLightsState();
+    }
+
+    /* ---------------------------------------------------------
+       6. START ENGINE: VIBRATION + EXHAUST + RPM + WEB AUDIO
+       --------------------------------------------------------- */
+    function playEngineSound() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        if (!audioCtx) audioCtx = new AudioContext();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+
+        // Low growl sawtooth + sub-bass triangle
+        const osc1 = audioCtx.createOscillator();
+        const osc2 = audioCtx.createOscillator();
+        const filter = audioCtx.createBiquadFilter();
+        const gain = audioCtx.createGain();
+
+        osc1.type = 'sawtooth';
+        osc2.type = 'triangle';
+
+        // Rev frequency envelope
+        osc1.frequency.setValueAtTime(52, now);
+        osc1.frequency.exponentialRampToValueAtTime(165, now + 0.42);
+        osc1.frequency.exponentialRampToValueAtTime(75, now + 1.15);
+        osc1.frequency.exponentialRampToValueAtTime(48, now + 1.9);
+
+        osc2.frequency.setValueAtTime(26, now);
+        osc2.frequency.exponentialRampToValueAtTime(82, now + 0.42);
+        osc2.frequency.exponentialRampToValueAtTime(34, now + 1.9);
+
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(240, now);
+        filter.frequency.exponentialRampToValueAtTime(1100, now + 0.42);
+        filter.frequency.exponentialRampToValueAtTime(280, now + 1.9);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.22, now + 0.12);
+        gain.gain.exponentialRampToValueAtTime(0.14, now + 0.55);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 1.95);
+
+        osc1.connect(filter);
+        osc2.connect(filter);
+        filter.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        osc1.start(now);
+        osc2.start(now);
+        osc1.stop(now + 2.0);
+        osc2.stop(now + 2.0);
+      } catch (e) {
+        // Ignore audio restrictions silently
+      }
+    }
+
+    function startEngine() {
+      const wrapper = document.getElementById('carStageWrapper');
+      const rpmHUD = document.getElementById('rpmHUD');
+      const rpmFill = document.getElementById('rpmFill');
+      const rpmText = document.getElementById('rpmText');
+
+      playEngineSound();
+
+      // Trigger vibration & exhaust flame
+      wrapper.classList.remove('engine-vibrating', 'exhaust-active');
+      void wrapper.offsetWidth;
+      wrapper.classList.add('engine-vibrating', 'exhaust-active');
+
+      // Show & animate RPM HUD
+      rpmHUD.style.opacity = '1';
+      rpmFill.style.width = '88%';
+      rpmText.textContent = '8.500';
+
+      setTimeout(() => {
+        rpmFill.style.width = '24%';
+        rpmText.textContent = '1.800';
+        wrapper.classList.remove('exhaust-active');
+      }, 650);
+
+      setTimeout(() => {
+        wrapper.classList.remove('engine-vibrating');
+        rpmHUD.style.opacity = '0';
+        rpmFill.style.width = '0%';
+      }, 1950);
+    }
+
+    /* ---------------------------------------------------------
+       7. RENDER COLLECTION GRID & CURSOR SPOTLIGHT
+       --------------------------------------------------------- */
+    function renderCollection() {
+      const grid = document.getElementById('collectionGrid');
+      grid.innerHTML = CARS.map((car, idx) => `
+        <article class="reveal spotlight-card rounded-3xl p-6 sm:p-7 flex flex-col justify-between gap-6" style="transition-delay: ${idx * 90}ms;">
+          <div class="flex items-start justify-between gap-4">
+            <div>
+              <span class="text-[10px] tracking-[0.24em] uppercase text-gold">${car.category}</span>
+              <h3 class="font-serif text-2xl sm:text-3xl text-white mt-1">${car.name}</h3>
+            </div>
+            <span class="font-serif text-xl text-white/25">0${idx + 1}</span>
+          </div>
+
+          <div class="my-1 px-2">
+            ${generateCarSVG(car, PAINTS[idx % PAINTS.length], 'card-' + idx)}
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-white/10">
+            <div class="flex items-center gap-5 text-xs text-gray-400">
+              <span><strong class="text-white font-medium">${car.speed}</strong> km/h</span>
+              <span><strong class="text-white font-medium">${car.power.toLocaleString('id-ID')}</strong> HP</span>
+              <span><strong class="text-white font-medium">${car.accel}</strong> dtk</span>
+            </div>
+
+            <button onclick="selectCarFromCollection(${idx})" class="inline-flex items-center gap-2 px-4 py-2 rounded-full text-[11px] tracking-[0.14em] uppercase border border-gold/40 text-gold-light hover:bg-gold hover:text-studio transition-all">
+              Tampilkan di Panggung
+            </button>
+          </div>
+        </article>
+      `).join('');
+
+      // Attach cursor spotlight tracking
+      document.querySelectorAll('.spotlight-card').forEach((card) => {
+        card.addEventListener('mousemove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+        });
+      });
+    }
+
+    /* ---------------------------------------------------------
+       8. MODALS (SPECIFICATIONS & BOOKING)
+       --------------------------------------------------------- */
+    function openSpecModal() {
+      const car = CARS[currentCarIdx];
+      document.getElementById('modalSpecCategory').textContent = car.category;
+      document.getElementById('modalSpecTitle').textContent = car.name;
+      document.getElementById('modalSpecEngine').textContent = car.specs.engine;
+      document.getElementById('modalSpecTrans').textContent = car.specs.trans;
+      document.getElementById('modalSpecWeight').textContent = car.specs.weight;
+      document.getElementById('modalSpecAero').textContent = car.specs.aero;
+
+      const modal = document.getElementById('specModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSpecModal() {
+      const modal = document.getElementById('specModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openBookingModal() {
+      document.getElementById('bookingFormWrapper').classList.remove('hidden');
+      document.getElementById('bookingSuccess').classList.add('hidden');
+      document.getElementById('bookingCarSelect').value = CARS[currentCarIdx].name;
+
+      const modal = document.getElementById('bookingModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeBookingModal() {
+      const modal = document.getElementById('bookingModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('bookingName').value.trim();
+      const car = document.getElementById('bookingCarSelect').value;
+      const date = document.getElementById('bookingDate').value;
+      const location = document.getElementById('bookingLocation').value;
+
+      document.getElementById('bookingSuccessMsg').textContent =
+        `Terima kasih, ${name}. Sesi test drive privat untuk ${car} pada ${date} di ${location} telah tercatat. Tim concierge kami akan segera menghubungi Anda.`;
+
+      document.getElementById('bookingFormWrapper').classList.add('hidden');
+      document.getElementById('bookingSuccess').classList.remove('hidden');
+      this.reset();
+    });
+
+    function toggleMobileMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+    document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+    /* ---------------------------------------------------------
+       9. FLOATING STUDIO LIGHT DUST PARTICLES (60FPS CANVAS)
+       --------------------------------------------------------- */
+    function initDustParticles() {
+      const canvas = document.getElementById('dustCanvas');
+      const ctx = canvas.getContext('2d');
+      let particles = [];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth;
+        canvas.height = canvas.offsetHeight;
+      }
+
+      function createParticles() {
+        const count = window.innerWidth < 640 ? 22 : 42;
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.4 + 0.4,
+          vx: (Math.random() - 0.5) * 0.18,
+          vy: -Math.random() * 0.22 - 0.05,
+          alpha: Math.random() * 0.45 + 0.1,
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < 0) {
+            p.y = canvas.height;
+            p.x = Math.random() * canvas.width;
+          }
+          if (p.x < 0) p.x = canvas.width;
+          if (p.x > canvas.width) p.x = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(243, 229, 171, ${p.alpha})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      createParticles();
+      draw();
+      window.addEventListener('resize', () => {
+        resize();
+        createParticles();
+      });
+    }
+
+    /* ---------------------------------------------------------
+       10. KEYBOARD, TOUCH SWIPE & SCROLL REVEAL INITIALIZATION
+       --------------------------------------------------------- */
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') nextCar();
+      if (e.key === 'ArrowLeft') prevCar();
+      if (e.key === 'Escape') {
+        closeSpecModal();
+        closeBookingModal();
+      }
+    });
+
+    // Touch swipe on car stage
+    let touchStartX = 0;
+    const stageArea = document.getElementById('stageTouchArea');
+    stageArea.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    stageArea.addEventListener('touchend', (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (diff > 50) prevCar();
+      if (diff < -50) nextCar();
+    }, { passive: true });
+
+    // Close modals when clicking backdrop
+    ['specModal', 'bookingModal'].forEach((id) => {
+      document.getElementById(id).addEventListener('click', (e) => {
+        if (e.target.id === id) {
+          e.target.classList.add('hidden');
+          e.target.classList.remove('flex');
+        }
+      });
+    });
+
+    // Boot App
+    window.addEventListener('load', () => {
+      // Populate booking car select
+      const select = document.getElementById('bookingCarSelect');
+      select.innerHTML = CARS.map((c) => `<option value="${c.name}">${c.name}</option>`).join('');
+
+      // Set minimum date to today
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('bookingDate').min = today;
+
+      renderPaintSwatches();
+      renderCar('none');
+      renderCollection();
+      initDustParticles();
+
+      // IntersectionObserver for Scroll Reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.14 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
